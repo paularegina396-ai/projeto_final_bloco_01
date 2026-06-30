@@ -56,6 +56,7 @@ public abstract class Produto {
 		System.out.println("Numero do ID: " + this.id);
 		System.out.println("Nome do produto: " + this.nome);
 		System.out.printf("Preço do produto: R$ %.2f%n", this.preco);
+		System.out.println("Quantidade em estoque: " + this.quantidade);
 	}
 	
 	
