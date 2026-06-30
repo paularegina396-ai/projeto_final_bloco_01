@@ -153,8 +153,16 @@ public class Menu {
 		System.out.println("Digite o gênero do livro: ");
 		String genero = leia.nextLine();
 		
-		// Como temos apenas uma classe estendida, cadastramos diretamente como Livro
-		livroController.cadastrarProduto(new Livro(livroController.gerarId(), nome, preco, quantidade, autor, genero));
+		
+		try {
+	        // Validações
+	        livroController.cadastrarProduto(new Livro(livroController.gerarId(), nome, preco, quantidade, autor, genero));
+	    } catch (IllegalArgumentException e) {
+	        //  impede o programa de fechar
+	        System.out.println("\n*********************************************************");
+	        System.out.println("Erro de Validação: " + e.getMessage());
+	        System.out.println("*********************************************************");
+	    }
 	}
 	
 	public static void procurarProdutoPorId() {
@@ -223,7 +231,12 @@ public class Menu {
 			genero = entrada.isEmpty() ? genero : entrada;
 			
 			// Envia o objeto atualizado para a controller
-			livroController.atualizarProduto(new Livro(id, nome, preco, quantidade, autor, genero));
+			try {
+			    // Envia o objeto atualizado para a controller
+			    livroController.atualizarProduto(new Livro(id, nome, preco, quantidade, autor, genero));
+			} catch (IllegalArgumentException e) {
+			    System.out.println("\nErro ao atualizar: " + e.getMessage());
+			}
 			
 		} else {
 			System.out.printf("\nO produto com o ID %d não foi encontrado!", id);

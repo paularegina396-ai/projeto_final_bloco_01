@@ -1,5 +1,7 @@
 package projeto_final_bloco_01.model;
 
+import projeto_final_bloco_01.util.Validacao;
+
 public abstract class Produto {
 	private int id;
 	private String nome;
@@ -7,6 +9,9 @@ public abstract class Produto {
 	private int quantidade;
 	//Construtor 
 	public Produto(int id, String nome, double preco, int quantidade) {
+		Validacao.validarPreco(preco);
+		Validacao.validarQuantidade(quantidade);
+		
 		this.id = id;
 		this.nome = nome;
 		this.preco = preco;
